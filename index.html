@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Amiga Financiera 🦉</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Mi Amiga Financiera 🦉</h1>
+            <p id="consejo-amiga">¡Hola María! Define tu capital para empezar a ahorrar.</p>
+        </header>
+
+        <main>
+            <!-- CONFIGURACIÓN INICIAL -->
+            <section class="card setup-card">
+                <h3>Configuración de Capital</h3>
+                <div class="form-group">
+                    <input type="number" id="input-saldo-inicial" placeholder="¿Cuánto dinero tienes hoy? S/">
+                    <button onclick="establecerSaldoInicial()" class="btn-main">Definir Saldo</button>
+                </div>
+            </section>
+
+            <!-- BALANCE DINÁMICO -->
+            <section class="card balance-card">
+                <h2>Saldo Disponible</h2>
+                <div class="monto-principal">S/ <span id="saldo-display">0.00</span></div>
+                <div class="stats-rapidas">
+                    <p>Ingreso: <span id="total-ingresos">S/ 0.00</span></p>
+                    <p>Ahorro Protegido: <span id="total-ahorro-meta" class="text-green">S/ 0.00</span></p>
+                    <p>Gastado: <span id="total-gastos" class="text-red">S/ 0.00</span></p>
+                </div>
+            </section>
+
+            <!-- GESTIÓN DE METAS -->
+            <section class="card meta-card">
+                <h3>Tu Meta Actual 🎯</h3>
+                <div id="meta-input-container">
+                    <input type="text" id="nombre-meta" placeholder="¿Qué quieres comprar?">
+                    <input type="number" id="costo-meta" placeholder="Precio Total S/">
+                    <div class="flex-row">
+                        <input type="number" id="plazo-valor" placeholder="Cantidad">
+                        <select id="unidad-tiempo">
+                            <option value="7">Semanas</option>
+                            <option value="30">Meses</option>
+                            <option value="365">Años</option>
+                        </select>
+                    </div>
+                    <button onclick="establecerMeta()" class="btn-secondary">Establecer y Proteger Ahorro</button>
+                </div>
+                
+                <div id="meta-display" style="display:none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 id="meta-titulo" style="margin:0;"></h4>
+                        <button onclick="eliminarMeta()" class="btn-delete">Eliminar Meta</button>
+                    </div>
+                    <div id="meta-detalles" class="alerta-verde">
+                        <p>Ahorro <span id="txt-tiempo"></span>: <strong>S/ <span id="ahorro-plan"></span></strong></p>
+                        <p>Ahorro diario: <strong>S/ <span id="ahorro-dia"></span></strong></p>
+                    </div>
+                    
+                    <div id="seguimiento-contenedor" style="margin-top: 15px;">
+                        <h5>Seguimiento de Cumplimiento</h5>
+                        <div id="calendario-seguimiento"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REGISTRO DE GASTOS -->
+            <section class="card">
+                <h3>Registrar Gasto</h3>
+                <div class="form-group">
+                    <input type="text" id="desc-gasto" placeholder="¿En qué gastaste?">
+                    <input type="number" id="monto-gasto" placeholder="Monto S/">
+                    <select id="tipo-gasto">
+                        <option value="fijo">Gasto Fijo (Necesario)</option>
+                        <option value="innecesario">Gasto Innecesario (Capricho)</option>
+                    </select>
+                    <button onclick="registrarGasto()" class="btn-main">Descontar Gasto</button>
+                </div>
+            </section>
+
+            <!-- ANÁLISIS VISUAL -->
+            <section class="card">
+                <h3>Informe de Gastos 📊</h3>
+                <canvas id="graficoGastos"></canvas>
+                <div id="resumen-analisis"></div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
